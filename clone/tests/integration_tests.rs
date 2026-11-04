@@ -149,7 +149,7 @@ fn test_clone_flat_legacy_layout() {
 
 #[test]
 fn test_clone_bare_flag_is_now_an_unknown_argument() {
-    // `--bare` moved to `worktree init`; clone must hard-error on it (no shim),
+    // `--bare` was removed from clone; it must hard-error on it (no shim),
     // per the clone/worktree split (design doc Resolved Decisions).
     let temp_dir = create_temp_dir("bare_removed");
     let binary = get_clone_binary();

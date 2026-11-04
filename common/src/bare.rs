@@ -78,3 +78,6 @@ fn parse_worktrees(porcelain: &str) -> Vec<WorktreeRow> {
     }
     rows
 }
+
+#[cfg(test)]
+mod tests;
