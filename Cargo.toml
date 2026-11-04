@@ -2,7 +2,6 @@
 members = [
   "common",
   "clone",
-  "worktree",
   "reposlug",
   "ls-git-repos",
   "ls-github-repos",

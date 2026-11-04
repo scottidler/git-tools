@@ -8,9 +8,7 @@ use eyre::{Result, WrapErr, eyre};
 
 use crate::cli::Cli;
 
-/// The operation `clone` performs this invocation. Always a flat checkout;
-/// bare-container acquisition and layout conversion live on `worktree`
-/// (`init`/`migrate`/`flatten`), not here.
+/// The operation `clone` performs this invocation. Always a flat checkout.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Op {
     /// Clone (or update) a repository. Requires `spec`.
@@ -47,8 +45,6 @@ impl TryFrom<Cli> for Config {
             None => None,
         };
 
-        // clone always needs a repospec now: the no-repospec forms (bare-cwd
-        // `--migrate`/`--flatten`) moved to `worktree migrate`/`worktree flatten`.
         if spec.is_none() {
             return Err(eyre!("a repository specification (org/repo or a URL) is required"));
         }

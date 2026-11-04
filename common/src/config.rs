@@ -1,4 +1,4 @@
-// common — shared config reader for `clone` and `worktree`.
+// common — shared config reader for `clone`.
 //
 // YAML-primary at `~/.config/git-tools/git-tools.yml` (or `$GIT_TOOLS_CFG`),
 // falling back to the legacy INI `clone.cfg` (`$CLONE_CFG`, else

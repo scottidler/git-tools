@@ -1,11 +1,5 @@
 use super::*;
 
-// `Layout`/`resolve_layout`/`find_ssh_key_for_org`/`clone_cfg_value` combo
-// validation moved with `--bare`/`--migrate`/`--flatten`/`--dry-run` (Phase 3
-// of the clone/worktree split); those flags no longer exist on `Cli`, so their
-// combinability tests are gone. `worktree`'s own config tests now cover the
-// relocated bare/migrate/flatten validation.
-
 #[test]
 fn test_config_requires_repospec() {
     use crate::cli::Cli;

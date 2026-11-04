@@ -1,5 +1,5 @@
 // common — git clone transport: SSH-key-first with HTTPS fallback. Shared by
-// `clone` (flat + bare acquisition) and `worktree` (`init`/`migrate`).
+// `clone`.
 
 use std::path::Path;
 
