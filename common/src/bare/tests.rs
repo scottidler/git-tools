@@ -91,4 +91,3 @@ fn test_resolve_worktrees_reads_branch_detached_and_locked() {
     assert!(detached.head.is_some(), "detached worktree still carries a HEAD sha");
     assert!(detached.locked, "the `locked <reason>` line must set locked");
 }
-
