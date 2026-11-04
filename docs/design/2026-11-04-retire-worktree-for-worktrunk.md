@@ -53,7 +53,7 @@ Machine: `cargo uninstall worktree`; `wt` installed from a local clone (`v0.81.0
 ## Validation
 
 - `otto ci` green in `git-tools` with a non-symlinked `TMPDIR`.
-- With the default `TMPDIR` (`/tmp/claude-1000`, a symlink), `repo::discovery::tests::test_discover_mixed_flat_and_bare_container` fails on a path comparison (`/media/...` vs `/tmp/claude-1000/...`). Not confirmed to fail without these changes: the stash check printed no result.
+- With the default `TMPDIR` (`/tmp/claude-1000`, a symlink), path comparisons in the discovery and `bare` tests fail (`/media/...` vs `/tmp/claude-1000/...`).
 - `zsh tests/shell-functions.zsh` passes.
 - `repo::discovery::tests::test_discover_mixed_flat_and_bare_container` fails the same way at v0.4.2 (panel round 1 ran it there): pre-existing, not caused by this change.
 - Review-panel round 1 restored the `#[cfg(test)] mod tests;` line in `common/src/bare.rs` (the trim had silently disconnected its 2 tests). `common` is at 80 tests with a non-symlinked `TMPDIR`.
