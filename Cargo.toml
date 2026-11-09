@@ -20,4 +20,4 @@ log = "0.4.32"
 common = { path = "common" }
 
 [workspace.package]
-version = "0.5.0"
+version = "0.5.1"
