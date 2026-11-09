@@ -1,7 +1,7 @@
 // clone::shell - emit the zsh cd-wrapper function via `clone shell-init zsh`.
 //
-// The GIT_DESCRIBE version marker in the script header is produced by build.rs,
-// which already sets `GIT_DESCRIBE` for the `--version` flag in cli.rs; we
+// The BUILD_VERSION version marker in the script header is produced by build.rs,
+// which already sets `BUILD_VERSION` for the `--version` flag in cli.rs; we
 // reuse the same env variable so there is only one source of truth.
 
 use log::debug;
@@ -13,7 +13,7 @@ const SUPPORTED: &[&str] = &["zsh"];
 
 /// Emitted `clone()` zsh function.
 ///
-/// Header comment carries the binary version (GIT_DESCRIBE) so a stale
+/// Header comment carries the binary version (BUILD_VERSION) so a stale
 /// function in a long-running shell is diagnosable by comparing the comment
 /// to `clone --version`.
 ///
@@ -28,7 +28,7 @@ const SUPPORTED: &[&str] = &["zsh"];
 /// - Destination validated (`-z "$dest" || ! -d "$dest"`) before `cd`.
 const ZSH: &str = concat!(
     "# clone - smart git clone (flat checkout) [shell-init ",
-    env!("GIT_DESCRIBE"),
+    env!("BUILD_VERSION"),
     "]\n",
     "# Install: add to your .zshrc -> if hash clone 2>/dev/null; then eval \"$(command clone shell-init zsh)\"; fi\n",
     "clone() {\n",

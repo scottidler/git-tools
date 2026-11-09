@@ -8,11 +8,11 @@ use serde::Serialize;
 use std::collections::HashMap;
 use std::io::{self, Write};
 
-// Built-in version from build.rs via env!("GIT_DESCRIBE")
+// Built-in version from build.rs via env!("BUILD_VERSION")
 
 #[derive(Parser, Debug)]
 #[command(name = "stale-branches", about = "Generate a YAML report of stale branches.")]
-#[command(version = env!("GIT_DESCRIBE"))]
+#[command(version = env!("BUILD_VERSION"))]
 #[command(author = "Scott A. Idler <scott.a.idler@gmail.com>")]
 struct Cli {
     #[arg(short = 'l', long, default_value_t = LevelFilter::Info, help = "log level: error, warn, info, debug, trace")]

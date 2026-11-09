@@ -7,7 +7,7 @@ use crate::REMOTE_URLS;
 
 #[derive(Parser, Debug)]
 #[command(name = "clone", about = "Clones repositories with optional versioning and mirroring")]
-#[command(version = env!("GIT_DESCRIBE"))]
+#[command(version = env!("BUILD_VERSION"))]
 #[command(author = "Scott A. Idler <scott.a.idler@gmail.com>")]
 #[command(arg_required_else_help = true)]
 #[command(

@@ -12,7 +12,7 @@ use std::process::Command;
 #[derive(Parser, Debug)]
 #[command(name = "stale-prs", about = "Generate a YAML report of stale PRs.")]
 #[command(author = "Scott A. Idler <scott.a.idler@gmail.com>")]
-#[command(version = env!("GIT_DESCRIBE"))]
+#[command(version = env!("BUILD_VERSION"))]
 struct Cli {
     #[arg(short = 'l', long, default_value_t = LevelFilter::Info, help = "log level: error, warn, info, debug, trace")]
     log_level: LevelFilter,

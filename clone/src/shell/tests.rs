@@ -70,7 +70,7 @@ fn zsh_script_validates_destination_before_cd() {
 #[test]
 fn zsh_script_carries_version_marker_in_header() {
     let script = init_script("zsh").expect("zsh should be supported");
-    // The header comment must contain the GIT_DESCRIBE placeholder expansion.
+    // The header comment must contain the BUILD_VERSION placeholder expansion.
     assert!(
         script.contains("[shell-init "),
         "emitted script header should carry the version marker '[shell-init <version>]'; got:\n{script}"

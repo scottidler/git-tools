@@ -6,7 +6,7 @@ use log::{LevelFilter, debug};
 use rayon::prelude::*;
 use std::path::PathBuf;
 
-// Built-in version from build.rs via env!("GIT_DESCRIBE")
+// Built-in version from build.rs via env!("BUILD_VERSION")
 
 #[derive(Parser, Debug)]
 #[clap(author, version, about, long_about = None)]
@@ -14,7 +14,7 @@ use std::path::PathBuf;
     name = "ls-git-repos",
     about = "List all local Git repositories with their GitHub reposlug"
 )]
-#[command(version = env!("GIT_DESCRIBE"))]
+#[command(version = env!("BUILD_VERSION"))]
 #[command(author = "Scott A. Idler <scott.a.idler@gmail.com>")]
 #[command(arg_required_else_help = false)]
 struct Cli {

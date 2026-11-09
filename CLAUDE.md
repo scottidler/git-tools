@@ -57,7 +57,7 @@ if hash clone 2>/dev/null; then eval "$(command clone shell-init zsh)"; fi
 `command <bin>` is load-bearing: it runs the on-PATH binary even if a same-named function
 is already defined, so the `eval` always *redefines* the function with the freshly emitted
 body (the cutover-ordering fix). The `hash` guard degrades gracefully when the binary isn't
-installed. The header comment in the emitted body carries the binary's `GIT_DESCRIBE`, so a
+installed. The header comment in the emitted body carries the binary's `BUILD_VERSION`, so a
 stale function in a long-running shell is diagnosable against `<bin> --version`.
 
 Wrapper contract (do not break it — design: `docs/design/2026-06-29-shell-init-subcommand.md`):

@@ -34,7 +34,7 @@ struct Repo {
 }
 
 #[derive(Parser)]
-#[command(name = "ls-owners", about = "List CODEOWNERS and detect un-owned code paths", version = env!("GIT_DESCRIBE"))]
+#[command(name = "ls-owners", about = "List CODEOWNERS and detect un-owned code paths", version = env!("BUILD_VERSION"))]
 struct Cli {
     #[arg(short = 'l', long, default_value_t = LevelFilter::Info, help = "log level: error, warn, info, debug, trace")]
     log_level: LevelFilter,
